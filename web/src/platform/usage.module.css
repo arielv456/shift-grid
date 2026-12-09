@@ -1,0 +1,192 @@
+/* The usage screen: stat cards, a line chart, the
+   per-org table (cards on a phone) and two figure cards, all from the direction-A tokens. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sg-space-12);
+}
+
+.label {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.figure {
+  font-size: var(--sg-font-figure);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading-2);
+  font-weight: 700;
+}
+
+.progress {
+  block-size: var(--sg-size-progress);
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-surface-2);
+  overflow: hidden;
+}
+
+.progressBar {
+  block-size: 100%;
+  background: var(--sg-primary);
+}
+
+/* The chart keeps time running left to right, as every chart does, inside the RTL page. */
+.chart {
+  direction: ltr;
+}
+
+.chartSvg {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--sg-size-chart-height);
+}
+
+.chartBase {
+  stroke: var(--sg-line);
+  stroke-width: var(--sg-border-thin);
+}
+
+.chartLine {
+  fill: none;
+  stroke: var(--sg-primary);
+  stroke-width: var(--sg-border-indicator);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--sg-font-nav);
+  color: var(--sg-muted);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sg-space-20) var(--sg-space-12);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-12);
+  padding-block: var(--sg-space-12);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.columns {
+  display: grid;
+  gap: var(--sg-space-12);
+  align-items: start;
+}
+
+.figures dd,
+.facts dd {
+  margin: 0;
+}
+
+.orgCards {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orgCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-10);
+  padding-block: var(--sg-space-14);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.orgHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-8);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sg-space-10) var(--sg-space-12);
+  margin: 0;
+}
+
+.orgTable {
+  display: none;
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  min-inline-size: var(--sg-size-table-min);
+  border-collapse: collapse;
+  font-size: var(--sg-font-small);
+}
+
+.table th {
+  padding: var(--sg-space-8) var(--sg-space-6);
+  font-size: var(--sg-font-secondary);
+  font-weight: 600;
+  color: var(--sg-muted);
+  text-align: start;
+}
+
+.table tbody th {
+  padding: var(--sg-space-12) var(--sg-space-6);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+  font-size: var(--sg-font-small);
+  font-weight: 700;
+  color: var(--sg-text);
+}
+
+.table td {
+  padding: var(--sg-space-12) var(--sg-space-6);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sg-space-4);
+  min-block-size: var(--sg-size-touch);
+  color: var(--sg-primary);
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  .orgCards {
+    display: none;
+  }
+
+  .orgTable {
+    display: block;
+  }
+}

@@ -1,0 +1,163 @@
+/* Form fields (A04-Members, A05-Settings): label 15px/600 above a 48px control with a 1.5px line. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-6);
+  flex: 1 1 0;
+  min-inline-size: 0;
+  font-size: var(--sg-font-small);
+  font-weight: 600;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-6);
+}
+
+.control {
+  inline-size: 100%;
+  min-block-size: var(--sg-size-button-secondary);
+  padding-inline: var(--sg-space-14);
+  border: var(--sg-border-strong) solid var(--sg-line-strong);
+  border-radius: var(--sg-radius-menu-item);
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  font-family: inherit;
+  font-size: var(--sg-font-body);
+  font-weight: 400;
+}
+
+.control:focus-visible,
+.option:focus-visible,
+.toggle:focus-visible,
+.checkbox:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--sg-danger);
+}
+
+.hint,
+.error {
+  font-size: var(--sg-font-secondary);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.hint {
+  color: var(--sg-muted);
+}
+
+.error {
+  color: var(--sg-danger);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-12);
+}
+
+.compact > .field {
+  flex: 0 0 auto;
+  min-inline-size: var(--sg-size-number-field);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-8);
+  min-block-size: var(--sg-size-touch);
+  font-size: var(--sg-font-secondary);
+}
+
+.check:has(:disabled) {
+  color: var(--sg-muted);
+}
+
+.checkbox {
+  inline-size: var(--sg-size-checkbox);
+  block-size: var(--sg-size-checkbox);
+  accent-color: var(--sg-primary);
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+}
+
+.even > .option {
+  flex: 1 1 0;
+}
+
+.option,
+.toggle {
+  min-block-size: var(--sg-size-touch);
+  padding-inline: var(--sg-space-14);
+  border: var(--sg-border-thin) solid var(--sg-line-strong);
+  background: transparent;
+  color: var(--sg-text);
+  font-family: inherit;
+  font-size: var(--sg-font-small);
+  cursor: pointer;
+}
+
+.option {
+  border-radius: var(--sg-radius-control);
+}
+
+.toggle {
+  border-radius: var(--sg-radius-pill);
+  border-style: dashed;
+  font-size: var(--sg-font-secondary);
+  font-weight: 600;
+}
+
+/* The chosen option is marked by a heavier label as well as by colour. */
+.option[aria-pressed='true'] {
+  border-color: var(--sg-primary);
+  background: var(--sg-primary-soft);
+  font-weight: 700;
+}
+
+.toggle[aria-pressed='true'] {
+  border-style: solid;
+  border-color: var(--sg-ok);
+  background: var(--sg-ok-soft);
+  color: var(--sg-ok);
+}
+
+.toggle[aria-pressed='true']::before {
+  content: '✓';
+  margin-inline-end: var(--sg-space-5);
+}
+
+/* A restriction keeps the member out of something: amber, and no tick (A04-Members, edit). */
+.toggle[data-tone='warn'][aria-pressed='true'] {
+  border-color: var(--sg-warn);
+  background: var(--sg-warn-soft);
+  color: var(--sg-warn);
+  font-weight: 700;
+}
+
+.toggle[data-tone='warn'][aria-pressed='true']::before {
+  content: none;
+}
+
+/* A number changed one step at a time (the headcount of a recurring shift), as the shifts tab of A03-Period. */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-12);
+}
+
+.count {
+  min-inline-size: var(--sg-space-24);
+  text-align: center;
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+}

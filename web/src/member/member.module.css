@@ -1,0 +1,379 @@
+/* The member's screens: home (M02-Home) and the period board (M03-Board). Tokens only; logical properties. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sg-space-16);
+  align-items: start;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-10);
+}
+
+/* M02: the status card and what follows it (banner, calendar card), 16px apart. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-16);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading-3);
+  font-weight: 700;
+}
+
+.headlineRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sg-space-12);
+}
+
+.headlineIcon {
+  flex: none;
+  inline-size: var(--sg-size-mark);
+  block-size: var(--sg-size-mark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sg-radius-logo);
+}
+
+.headlineIconMissing {
+  background: var(--sg-warn-soft);
+  color: var(--sg-warn);
+}
+
+.headlineIconDone {
+  background: var(--sg-ok-soft);
+  color: var(--sg-ok);
+}
+
+.headline {
+  flex: 1;
+  margin: 0;
+  font-size: var(--sg-font-headline);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* The count in the display face, the goal after it smaller. */
+.count {
+  flex: none;
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-font-display-count);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sg-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.countMax {
+  font-size: var(--sg-font-heading-1);
+  color: var(--sg-muted);
+}
+
+.secondary {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+  line-height: 1.5;
+}
+
+.progress {
+  block-size: var(--sg-size-progress);
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-surface-2);
+  overflow: hidden;
+}
+
+.progressBar {
+  block-size: 100%;
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-primary);
+}
+
+/* A ruled list, a line between rules, the count at the end of each. */
+.checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sg-space-12);
+  padding-block: var(--sg-space-8);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+/* What the member still misses, in words beside the rule's name (never colour alone). */
+.flag {
+  display: inline-block;
+  margin-inline-start: var(--sg-space-6);
+  padding: 0 var(--sg-space-6);
+  border-radius: var(--sg-space-4);
+  background: var(--sg-warn-soft);
+  color: var(--sg-warn);
+  font-size: var(--sg-font-nav);
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.checkText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.checkLabel {
+  font-size: var(--sg-font-body);
+  font-weight: 600;
+}
+
+.value {
+  font-size: var(--sg-font-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A turn's countdown (M02-Home "your turn"). */
+.timer {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--sg-space-10);
+  padding: var(--sg-space-14);
+  border-radius: var(--sg-radius-control);
+  background: var(--sg-primary-soft);
+  font-size: var(--sg-font-small);
+}
+
+.timerValue {
+  font-size: var(--sg-font-timer);
+  font-weight: 800;
+  color: var(--sg-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  margin: 0;
+  font-size: var(--sg-font-body);
+  line-height: 1.5;
+}
+
+.timeLine {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-6);
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.timeLine svg {
+  flex: none;
+}
+
+.myShiftText {
+  min-inline-size: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-3);
+}
+
+/* Read by screen readers, not shown: the word behind a mark's icon (never colour alone). */
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Board */
+.hint {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+  line-height: 1.5;
+}
+
+/* One fact per line, never joined with a middle dot. */
+.hintLine {
+  display: block;
+}
+
+.days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-16);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-8);
+}
+
+.dayTitle {
+  margin: 0;
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+}
+
+.shiftCard {
+  min-block-size: var(--sg-size-touch);
+  inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-8);
+  padding: var(--sg-space-10) var(--sg-space-14);
+  border: var(--sg-border-strong) solid transparent;
+  border-radius: var(--sg-radius-card);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.shiftCard:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.cardFree {
+  background: var(--sg-surface);
+  border-color: var(--sg-line);
+  color: var(--sg-text);
+}
+
+.cardMine {
+  background: var(--sg-primary-soft);
+  border-color: var(--sg-primary);
+  color: var(--sg-text);
+}
+
+.cardOff {
+  background: var(--sg-surface-2);
+  color: var(--sg-muted);
+}
+
+.shiftMain {
+  flex: 1 1 var(--sg-size-flex-shift);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+}
+
+.shiftTitle {
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+  color: var(--sg-text);
+}
+
+.shiftDetail {
+  font-size: var(--sg-font-secondary);
+}
+
+.detailLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-6);
+}
+
+/* A calendar tag (Shabbat/holiday) on a shift card. */
+.holyTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sg-space-4);
+  padding: var(--sg-space-2) var(--sg-space-8);
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-holy-soft);
+  color: var(--sg-holy);
+  font-size: var(--sg-font-nav);
+  font-weight: 600;
+}
+
+/* A board card's title stays on one line ("22:00–" / "06:00" read badly); the chip wraps below instead. */
+.noWrap {
+  white-space: nowrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sg-space-5);
+  max-inline-size: 100%;
+  padding: var(--sg-space-5) var(--sg-space-10);
+  border-radius: var(--sg-radius-pill);
+  font-size: var(--sg-font-nav);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.chipMine {
+  background: var(--sg-primary);
+  color: var(--sg-on-primary);
+}
+
+.chipFree {
+  background: var(--sg-ok-soft);
+  color: var(--sg-ok);
+}
+
+.chipOff {
+  color: var(--sg-muted);
+}
+
+/* Shown on a desktop only (M02: the calendar link card; on a phone it lives in "more"). */
+.desktopOnly {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .desktopOnly {
+    display: block;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  /* Seven columns, one per day. */
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--sg-space-14);
+    align-items: start;
+  }
+}
+
+/* No period: headline, what the screen will hold, the next step and its buttons. */
+.noPeriod {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-12);
+}
+
+.noPeriodActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-8);
+  padding-block-start: var(--sg-space-4);
+}
+
+@media (min-width: 900px) {
+  .noPeriodActions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

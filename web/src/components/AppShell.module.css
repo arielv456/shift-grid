@@ -1,0 +1,323 @@
+/* Page shell: mobile = content above a bottom bar; desktop = a 260px side menu beside the content. */
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  /* The design sets a line height only where it wants one; everything else uses the font's own. */
+  line-height: normal;
+}
+
+.main {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* On a phone the page header stays in place while the content scrolls, as in the design. */
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--sg-layer-header);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+  padding: var(--sg-space-16) var(--sg-space-18) var(--sg-space-10);
+  background: var(--sg-bg);
+}
+
+.context {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--sg-font-heading-2);
+  font-weight: 800;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-16);
+  padding: var(--sg-space-4) var(--sg-space-18) var(--sg-space-28);
+}
+
+/* The live region for toasts: always in the page, so a toast that appears in it is announced. */
+.toastSlot {
+  position: fixed;
+  inset-inline: var(--sg-space-16);
+  inset-block-end: calc(var(--sg-size-toast-offset) + env(safe-area-inset-bottom, 0px));
+  max-inline-size: var(--sg-size-dialog);
+  margin-inline: auto;
+  z-index: var(--sg-layer-toast);
+}
+
+.sideMenu {
+  display: none;
+}
+
+/* The way back up from an admin screen on a phone, where two rows of admin shortcuts used to be.
+   It scrolls away with the page, so the sticky header keeps its height. */
+.back {
+  align-self: flex-start;
+  min-block-size: var(--sg-size-touch);
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-4);
+  margin-inline: var(--sg-space-10);
+  padding-inline: var(--sg-space-8);
+  color: var(--sg-primary);
+  font-size: var(--sg-font-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+@media print {
+  .back {
+    display: none;
+  }
+}
+
+.menuGroup {
+  padding: var(--sg-space-18) var(--sg-space-12) var(--sg-space-6);
+  font-size: var(--sg-font-nav);
+  font-weight: 700;
+  color: var(--sg-muted);
+}
+
+/* The bar keeps its labels above the phone's home indicator. */
+.bottomNav {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+  background: var(--sg-surface);
+  padding: var(--sg-space-6) var(--sg-space-4)
+    calc(var(--sg-space-12) + env(safe-area-inset-bottom, 0px));
+}
+
+.bottomItem {
+  position: relative;
+  flex: 1;
+  min-block-size: var(--sg-size-nav-item);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sg-space-4);
+  border-radius: var(--sg-radius-menu-item);
+  color: var(--sg-muted);
+  font-size: var(--sg-font-nav);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.bottomItem[aria-current='page'] {
+  color: var(--sg-primary);
+}
+
+.navIcon {
+  display: inline-flex;
+}
+
+/* The current tab's icon sits on a soft green pill, as the side menu marks its current item. */
+.bottomItem .navIcon {
+  padding: var(--sg-space-2) var(--sg-space-14);
+  border-radius: var(--sg-radius-pill);
+}
+
+.bottomItem[aria-current='page'] .navIcon {
+  background: var(--sg-primary-soft);
+}
+
+/* The current tab is also marked by a bar, not by colour alone (an addition to the design). */
+.bottomItem[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--sg-space-20);
+  block-size: var(--sg-border-indicator);
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-primary);
+}
+
+.menuNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-6);
+}
+
+.menuItem {
+  min-block-size: var(--sg-size-touch);
+  padding-inline: var(--sg-space-12);
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-12);
+  border-radius: var(--sg-radius-menu-item);
+  color: var(--sg-text);
+  font-size: var(--sg-font-small);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menuItem[aria-current='page'] {
+  background: var(--sg-primary-soft);
+  color: var(--sg-primary);
+  font-weight: 700;
+}
+
+/* The count of what waits for the admin: at the end of a menu item, on the icon of a tab. */
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--sg-space-20);
+  block-size: var(--sg-space-20);
+  padding-inline: var(--sg-space-4);
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-danger);
+  color: var(--sg-on-primary);
+  font-size: var(--sg-font-nav);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.menuItem .badge {
+  margin-inline-start: auto;
+}
+
+.bottomItem .badge {
+  position: absolute;
+  inset-block-start: var(--sg-space-4);
+  inset-inline-start: calc(50% + var(--sg-space-4));
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bottomItem:focus-visible,
+.menuItem:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: calc(-1 * var(--sg-border-focus));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-10);
+  padding: 0 var(--sg-space-8) var(--sg-space-18);
+}
+
+.logo {
+  flex: none;
+  inline-size: var(--sg-size-avatar);
+  block-size: var(--sg-size-avatar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sg-radius-logo);
+  background: var(--sg-primary);
+  color: var(--sg-on-primary);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  font-size: var(--sg-font-button);
+  font-weight: 700;
+}
+
+.brandOrg {
+  font-size: var(--sg-font-nav);
+  color: var(--sg-muted);
+}
+
+.account {
+  margin-block-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-10);
+  padding: var(--sg-space-16) var(--sg-space-8) 0;
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+  font-size: var(--sg-font-secondary);
+  font-weight: 600;
+}
+
+.avatar {
+  inline-size: var(--sg-size-avatar);
+  block-size: var(--sg-size-avatar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-surface-2);
+}
+
+/* Desktop: 900px and up (LAYOUT.desktopMin in theme/tokens.ts; media queries cannot read variables). */
+@media (min-width: 900px) {
+  .shell {
+    flex-direction: row;
+  }
+
+  .sideMenu {
+    flex: 0 0 var(--sg-size-side-menu);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sg-space-6);
+    padding: var(--sg-space-24) var(--sg-space-16);
+    background: var(--sg-surface);
+    border-inline-start: var(--sg-border-thin) solid var(--sg-line);
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    overflow-y: auto;
+  }
+
+  .bottomNav,
+  .back {
+    display: none;
+  }
+
+  .main {
+    gap: var(--sg-space-20);
+    padding: var(--sg-space-32) var(--sg-space-40) var(--sg-space-48);
+  }
+
+  .header {
+    position: static;
+    gap: var(--sg-space-4);
+    padding: 0;
+  }
+
+  .title {
+    font-size: var(--sg-font-heading-1);
+  }
+
+  .content {
+    gap: var(--sg-space-20);
+    padding: 0;
+  }
+
+  .toastSlot {
+    inset-block-end: var(--sg-space-32);
+  }
+}

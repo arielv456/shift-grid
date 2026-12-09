@@ -1,0 +1,43 @@
+# Local-only files (never committed)
+.env*
+!.env.example
+# The project's Firebase values, project aliases and hosting redirect (D-239)
+*.local.json
+*.local.md
+.firebaserc
+
+# Credentials (keys live outside the repo)
+*service-account*.json
+*-adminsdk-*.json
+*.pem
+*.p12
+*.key
+
+# Dependencies and build output
+node_modules/
+dist/
+/functions/lib/
+/functions/lib-load/
+/packages/*/lib/
+coverage/
+
+# Firebase and emulator
+.firebase/
+*-debug.log
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+emulator-data/
+.emulator-export*/
+
+# Playwright (storage state and traces can contain refresh tokens)
+playwright/.auth/
+e2e/.auth/
+test-results/
+playwright-report/
+trace.zip
+
+.DS_Store
+
+# App screenshots from npm run screenshots and the E2E flows
+e2e/screenshots/

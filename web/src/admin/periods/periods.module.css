@@ -1,0 +1,254 @@
+/* The periods list (A08-Periods) and the period editor (A03-Period). Tokens only; logical properties only. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A period in the list: the whole card is the link to its editor. */
+.periodCard {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-12);
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  padding: var(--sg-space-18);
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  text-decoration: none;
+}
+
+.periodCard:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.periodText {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sg-space-6);
+  font-size: var(--sg-font-body);
+  overflow-wrap: anywhere;
+}
+
+.periodName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-8);
+  font-size: var(--sg-font-heading-3);
+}
+
+.chevron {
+  inline-size: var(--sg-size-touch);
+  block-size: var(--sg-size-touch);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-control);
+}
+
+/* The editor's header card: the period, its status and the publish button. */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-16);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sg-space-6);
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading-2);
+  font-weight: 800;
+}
+
+/* The plan as one ruled box, a stage a row. */
+.stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-surface);
+  overflow: hidden;
+}
+
+/* A stage: its number, what happens and when, and the edit button. */
+.stage {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sg-space-14);
+  padding: var(--sg-space-14) var(--sg-space-16);
+}
+
+.stage + .stage {
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+/* The stage's order as a numeral in the display face, not a number in a circle. */
+.stageNumber {
+  flex: none;
+  min-inline-size: var(--sg-space-24);
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-font-display-date);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--sg-primary);
+}
+
+/* One quota of the rules editor, separated from the next by a line. */
+.quota {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-10);
+  margin: 0;
+  border: 0;
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+  padding: 0;
+  padding-block-start: var(--sg-space-14);
+}
+
+.quotaHead {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sg-space-10);
+}
+
+.quotaHead > :first-child {
+  flex: 1;
+}
+
+/* A rule's numbers in words, under its fields. */
+.says {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sg-space-8);
+  margin: 0;
+  font-size: var(--sg-font-small);
+  color: var(--sg-text);
+}
+
+.says svg {
+  flex-shrink: 0;
+  margin-block-start: var(--sg-space-2);
+  color: var(--sg-primary);
+}
+
+/* Named for screen readers, not drawn. */
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.decision {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-6);
+  padding-block: var(--sg-space-12);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+/* A day of shifts: the date, then one row per shift with its headcount stepper. */
+/* A period shift's title, the category then its hours in the part's colour. */
+.shiftTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sg-space-8);
+  font-size: var(--sg-font-body);
+}
+
+.shiftText {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+  font-size: var(--sg-font-small);
+  overflow-wrap: anywhere;
+}
+
+/* Feasibility: an error and a warning, each with its colour and words (never colour alone). */
+.issueTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-8);
+  margin: 0;
+  font-size: var(--sg-font-heading-3);
+  font-weight: 700;
+}
+
+.errorTitle {
+  color: var(--sg-danger);
+}
+
+.warnTitle {
+  color: var(--sg-warn);
+}
+
+.issue {
+  margin: 0;
+  border-radius: var(--sg-radius-control);
+  padding: var(--sg-space-12) var(--sg-space-14);
+  font-size: var(--sg-font-small);
+  line-height: 1.5;
+}
+
+.issueError {
+  background: var(--sg-danger-soft);
+}
+
+.issueWarn {
+  background: var(--sg-warn-soft);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+}
+
+/* Period cards and shift days: one column on a phone, two on a desktop (A08-Periods, A03-Period). */
+.cards {
+  display: grid;
+  gap: var(--sg-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The two ways to start the first period, one above the other in the empty state. */
+.emptyActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-8);
+  inline-size: 100%;
+  max-inline-size: var(--sg-size-flex-body);
+}

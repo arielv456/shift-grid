@@ -1,0 +1,17 @@
+# Docs are hand-written (tables, Hebrew); not formatted by Prettier.
+docs/
+*.md
+
+
+# Generated
+package-lock.json
+node_modules/
+dist/
+/functions/lib/
+/functions/lib-load/
+coverage/
+test-results/
+playwright-report/
+dev-dist/
+.firebase/
+Claude outputs/

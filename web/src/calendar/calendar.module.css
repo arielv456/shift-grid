@@ -1,0 +1,30 @@
+/* Calendar pieces: the add-to-calendar sheet (M07) and the calendar link card (M02 desktop, M06). */
+.hint {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+  line-height: 1.5;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--sg-font-heading-3);
+  font-weight: 700;
+}
+
+/* The link that is no longer shown: its shape only, left to right like an address. */
+.masked {
+  border-radius: var(--sg-radius-menu-item);
+  padding: var(--sg-space-12) var(--sg-space-14);
+  background: var(--sg-surface-2);
+  font-size: var(--sg-font-secondary);
+  direction: ltr;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+}

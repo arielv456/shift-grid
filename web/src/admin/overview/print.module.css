@@ -1,0 +1,85 @@
+/* Sharing and the printable board. Tokens only; logical properties only. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+}
+
+.printPage {
+  min-block-size: 100vh;
+  padding: var(--sg-space-24);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-16);
+}
+
+.printTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+}
+
+.printTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading-2);
+  font-weight: 700;
+}
+
+/* On a phone the table scrolls sideways instead of squeezing (as the other tables do). */
+.scroll {
+  overflow-x: auto;
+}
+
+.scroll:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.printTable {
+  inline-size: 100%;
+  min-inline-size: var(--sg-size-table-min);
+  border-collapse: collapse;
+  font-size: var(--sg-font-secondary);
+}
+
+.printTable th,
+.printTable td {
+  border: var(--sg-border-thin) solid var(--sg-line);
+  padding: var(--sg-space-6) var(--sg-space-8);
+  text-align: start;
+  vertical-align: top;
+}
+
+.printTable thead th {
+  background: var(--sg-surface-2);
+}
+
+@page {
+  size: A4 landscape;
+  margin: 12mm;
+}
+
+@media print {
+  .printTools {
+    display: none;
+  }
+
+  .printPage {
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  .printTable tbody {
+    break-inside: avoid;
+  }
+
+  .scroll {
+    overflow: visible;
+  }
+}

@@ -1,0 +1,117 @@
+/* Approvals and log (A06-Approvals). Tokens only; logical properties only. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-16);
+}
+
+/* Approval cards: one column on a phone, two side by side on a desktop (A06). */
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sg-space-12);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.line {
+  margin: 0;
+  font-size: var(--sg-font-body);
+}
+
+/* The filters one under the other on a phone (in one row their choices were cut), in a row on a desktop. */
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sg-space-8);
+  align-items: end;
+}
+
+.filter {
+  min-inline-size: 0;
+}
+
+@media (min-width: 900px) {
+  .filters {
+    grid-template-columns: repeat(3, var(--sg-size-picker));
+  }
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--sg-font-small);
+  color: var(--sg-muted);
+}
+
+.actions {
+  display: flex;
+  gap: var(--sg-space-8);
+}
+
+.actions > * {
+  flex: 1;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The log as one ruled box, a header per day. */
+.days {
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-surface);
+  overflow: hidden;
+}
+
+.day + .day {
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+/* A06 log row: the time at the start, the line, the "rule bent" chip at the end. */
+.entry {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sg-space-12);
+  padding: var(--sg-space-12) var(--sg-space-16);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+  font-size: var(--sg-font-small);
+}
+
+.when {
+  flex: 0 0 auto;
+  color: var(--sg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.what {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+}
+
+.who {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}

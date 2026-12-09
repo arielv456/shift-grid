@@ -1,0 +1,37 @@
+{
+  "name": "@shift-grid/web",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/rubik": "^5.3.0",
+    "@formatjs/intl": "^6.2.1",
+    "@mantine/core": "~9.8.3",
+    "@mantine/hooks": "~9.8.3",
+    "@shift-grid/rules": "*",
+    "@tanstack/react-query": "^5.108.4",
+    "firebase": "^13.4.0",
+    "lucide-react": "^1.87.0",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
+    "react-router": "~8.5.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "~8.4.1",
+    "vite-plugin-pwa": "~2.0.0",
+    "workbox-precaching": "^7.4.1",
+    "workbox-routing": "^7.4.1",
+    "workbox-window": "^7.4.1"
+  }
+}

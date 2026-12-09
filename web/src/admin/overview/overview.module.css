@@ -1,0 +1,401 @@
+/* The overview and gap filling (A01-Overview). Tokens only; logical properties only. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-16);
+}
+
+/* A01: the stage chip at the start, share and print at the end; wraps on a phone. */
+.stageRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-10);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading-3);
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+  line-height: 1.5;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-10);
+}
+
+.warnIcon {
+  display: flex;
+  color: var(--sg-warn);
+}
+
+/* One stats strip — two figures per row on a phone, four on a desktop — with hairlines between them. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sg-border-thin);
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-line);
+  overflow: hidden;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-4);
+  padding: var(--sg-space-12) var(--sg-space-14);
+  background: var(--sg-surface);
+}
+
+.statLabel {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.figure {
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-font-display-date);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.figureWarn {
+  color: var(--sg-warn);
+}
+
+.statOk {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-6);
+  font-size: var(--sg-font-heading-3);
+}
+
+.statOk {
+  color: var(--sg-ok);
+}
+
+/* The phone summary card. */
+.summaryRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sg-space-12);
+}
+
+.summaryFigure {
+  font-size: var(--sg-font-heading-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.feasibilityLine {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sg-space-8);
+  margin: 0;
+  padding: var(--sg-space-10) var(--sg-space-12);
+  border-radius: var(--sg-radius-control);
+  background: var(--sg-warn-soft);
+  font-size: var(--sg-font-secondary);
+  line-height: 1.5;
+}
+
+.feasibilityLine > svg {
+  flex: none;
+  color: var(--sg-warn);
+}
+
+.progress {
+  block-size: var(--sg-space-8);
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-surface-2);
+  overflow: hidden;
+}
+
+.progressBar {
+  block-size: 100%;
+  background: var(--sg-primary);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sg-space-16);
+  align-items: start;
+}
+
+/* Week board */
+.weekNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-8);
+}
+
+.weekLabel {
+  font-weight: 600;
+}
+
+.byDay {
+  display: flex;
+  flex-direction: column;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-4);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+  padding-block: var(--sg-space-8);
+}
+
+.dayTitle {
+  margin: 0;
+  font-size: var(--sg-font-small);
+  font-weight: 700;
+}
+
+.listItem {
+  min-block-size: var(--sg-size-touch);
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-10);
+  border-radius: var(--sg-radius-control);
+  padding-inline: var(--sg-space-10);
+  color: var(--sg-text);
+  text-decoration: none;
+}
+
+.listName {
+  flex: 1;
+  font-size: var(--sg-font-small);
+}
+
+.who {
+  font-size: var(--sg-font-secondary);
+  font-weight: 700;
+  color: var(--sg-muted);
+}
+
+.whoOpen {
+  font-size: var(--sg-font-secondary);
+  font-weight: 700;
+  color: var(--sg-warn);
+}
+
+/* A shift with a place left is a link to gap filling, tinted like the design's empty cell. */
+.cellOpen {
+  background: var(--sg-warn-soft);
+}
+
+.cellOpen:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.grid {
+  display: none;
+}
+
+.gridHead {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+  text-align: center;
+}
+
+.gridRow {
+  display: contents;
+}
+
+.gridLabel {
+  display: flex;
+  align-items: center;
+  font-size: var(--sg-font-small);
+  font-weight: 700;
+}
+
+.gridDay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-6);
+}
+
+.gridCell {
+  min-block-size: var(--sg-size-grid-cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sg-radius-control);
+  padding-inline: var(--sg-space-4);
+  background: var(--sg-surface-2);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.gridCell.cellOpen {
+  background: var(--sg-warn-soft);
+}
+
+/* Lists: not completed, exceptions, not eligible */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.row,
+.rowWrap {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sg-space-12);
+  border-block-end: var(--sg-border-thin) solid var(--sg-line);
+  padding: var(--sg-space-10) var(--sg-space-2);
+  font-size: var(--sg-font-small);
+}
+
+.rowWrap {
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+}
+
+.rowEnd {
+  color: var(--sg-muted);
+  text-align: end;
+}
+
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Gap filling */
+.gapColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sg-space-16);
+  align-items: start;
+}
+
+.gapTitle {
+  margin: 0;
+  font-size: var(--sg-font-headline);
+  font-weight: 700;
+}
+
+.candidates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-12);
+}
+
+.candidateText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+  font-size: var(--sg-font-body);
+}
+
+.okText {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-ok);
+}
+
+.dashed {
+  margin: 0;
+  border: var(--sg-border-strong) dashed var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  padding: var(--sg-space-16);
+  color: var(--sg-muted);
+  font-size: var(--sg-font-small);
+}
+
+.blockedRow {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-10);
+  border-block-end: var(--sg-border-thin) solid var(--sg-line);
+  padding: var(--sg-space-10) var(--sg-space-2);
+  color: var(--sg-muted);
+}
+
+.blockedRow > svg,
+.blockedRow > button {
+  flex: none;
+}
+
+.blockedRow > button {
+  white-space: nowrap;
+}
+
+.blockedText {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+}
+
+.blockedRow strong {
+  color: var(--sg-text);
+  font-size: var(--sg-font-small);
+}
+
+.blockedWhy {
+  font-size: var(--sg-font-secondary);
+}
+
+.warnList {
+  margin: 0;
+  padding-inline-start: var(--sg-space-20);
+  font-size: var(--sg-font-body);
+  line-height: 1.5;
+}
+
+@media (min-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .gapColumns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .byDay {
+    display: none;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: var(--sg-size-grid-label) repeat(var(--days), minmax(0, 1fr));
+    gap: var(--sg-space-6);
+  }
+}

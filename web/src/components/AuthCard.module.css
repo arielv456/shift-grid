@@ -1,0 +1,85 @@
+/* M01-Auth: one card in the middle of the page, at most 440px wide, on a phone and on a desktop. */
+.page {
+  min-block-size: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sg-space-24);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  line-height: normal;
+}
+
+.card {
+  inline-size: 100%;
+  max-inline-size: var(--sg-size-auth-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sg-space-16);
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-auth-card);
+  padding: var(--sg-space-28) var(--sg-space-24);
+  background: var(--sg-surface);
+  text-align: center;
+}
+
+.logo {
+  inline-size: var(--sg-size-auth-logo);
+  block-size: var(--sg-size-auth-logo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sg-radius-banner);
+  background: var(--sg-primary);
+  color: var(--sg-on-primary);
+}
+
+.icon {
+  display: flex;
+}
+
+.warn {
+  color: var(--sg-warn);
+}
+
+.danger {
+  color: var(--sg-danger);
+}
+
+.muted {
+  color: var(--sg-muted);
+}
+
+.eyebrow {
+  font-size: var(--sg-font-small);
+  color: var(--sg-muted);
+}
+
+.title,
+.titleLarge {
+  margin: 0;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: var(--sg-font-headline);
+}
+
+.titleLarge {
+  font-size: var(--sg-font-figure);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--sg-font-body);
+  line-height: 1.5;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+  line-height: 1.5;
+}

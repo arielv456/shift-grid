@@ -1,0 +1,61 @@
+{
+  "name": "shift-grid",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "workspaces": [
+    "packages/rules",
+    "functions",
+    "web",
+    "e2e"
+  ],
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint --max-warnings 0 .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run --project rules --project web --project functions --project build-checks --passWithNoTests",
+    "check:copy": "node scripts/check-copy.mjs",
+    "check:third-party": "node scripts/check-third-party.mjs",
+    "check:deps": "node scripts/check-deps.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run test:emulator &&npm run check:copy && npm run check:third-party && npm run check:deps && npm run check:licenses",
+    "screenshots": "npm run screenshots --workspace e2e --",
+    "emulators": "node scripts/run-emulators.mjs emulators:start --project demo-shift-grid",
+    "prepare": "node scripts/deployment-config.mjs ensure && husky",
+    "test:emulator": "node scripts/run-emulators.mjs emulators:exec --only firestore,auth --project demo-shift-grid 'NODE_OPTIONS=--max-old-space-size=6144 vitest run --project emulator'",
+    "test:coverage": "vitest run --project rules --coverage",
+    "test:e2e": "npm run test --workspace e2e",
+    "design:icons": "node scripts/render-icons.mjs"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "prettier --write",
+      "eslint --max-warnings 0 --no-warn-ignored"
+    ],
+    "*.{json,md,css,html,yml,yaml}": "prettier --write"
+  },
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@eslint/js": "~9.39.5",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "~5.1.2",
+    "@vitest/eslint-plugin": "~1.6.28",
+    "eslint": "~9.39.5",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-jsx-a11y": "~6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "firebase-tools": "^15.38.0",
+    "husky": "^9.1.7",
+    "license-checker": "^25.0.1",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "~5.1.2"
+  }
+}

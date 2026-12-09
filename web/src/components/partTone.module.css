@@ -1,0 +1,26 @@
+/* The colour of the part of the day a shift starts in, as `--part`/`--part-soft` for a row
+   or a figure to use. The one colour job a shift row has: day, evening or night at a glance. */
+.day {
+  --part: var(--sg-day-part);
+  --part-soft: var(--sg-day-part-soft);
+}
+
+.evening {
+  --part: var(--sg-evening-part);
+  --part-soft: var(--sg-evening-part-soft);
+}
+
+.night {
+  --part: var(--sg-night-part);
+  --part-soft: var(--sg-night-part-soft);
+}
+
+/* The hours in the condensed face, in the part's colour; pinned to the page's direction. */
+.hours {
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-font-display-hours);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--part);
+  white-space: nowrap;
+}

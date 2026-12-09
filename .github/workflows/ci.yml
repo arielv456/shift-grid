@@ -1,0 +1,65 @@
+# CI: the full `npm run verify` + E2E + gitleaks on every push and pull request (AGENTS.md).
+# E2E runs in its own job, split into four shards: a runner has 2 CPUs, and the whole suite in one job
+# passed the 30-minute limit.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      # gitleaks binary: scripts/gitleaks.test.mjs (part of verify) and the history scan below need it.
+      - name: Install gitleaks
+        run: curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | sudo tar -xz -C /usr/local/bin gitleaks
+      - run: npm ci
+      - run: npm run verify
+      # The whole history (fetch-depth 0) with .gitleaks.toml, using the binary installed above — the same
+      # version as the pre-commit hook. It replaced gitleaks-action, which needed GITHUB_TOKEN.
+      - name: Scan the history for secrets
+        run: gitleaks git --redact --no-banner
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Called directly: arguments after `npm run test:e2e --` would reach npm, not Playwright.
+      - run: npx playwright test --shard=${{ matrix.shard }}/4 --workers=2
+        working-directory: e2e

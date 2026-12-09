@@ -1,0 +1,46 @@
+/* Pill tabs (A04-Members): 44px, a 1.5px text-coloured line; the chosen one is filled. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+}
+
+.tab {
+  min-block-size: var(--sg-size-touch);
+  padding-inline: var(--sg-space-16);
+  border: var(--sg-border-strong) solid var(--sg-text);
+  border-radius: var(--sg-radius-pill);
+  background: transparent;
+  color: var(--sg-text);
+  font-family: inherit;
+  font-size: var(--sg-font-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.tab:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+/* The same pills as links between two screens of one section (log and reports). */
+.link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.link[aria-current='page'] {
+  background: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+/* The panel adds no box of its own: its children lay out as the screen's content. */
+.panel {
+  display: contents;
+}

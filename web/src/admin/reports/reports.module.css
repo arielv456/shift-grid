@@ -1,0 +1,114 @@
+/* Reports (A07-Reports). Tokens only; logical properties only. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-20);
+}
+
+/* A07: the period picker, then CSV and print; wraps on a phone. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+  align-items: flex-end;
+}
+
+/* A07: the picker keeps its own width, so CSV and print sit beside it and wrap below on a phone. */
+.picker {
+  flex: 0 1 var(--sg-size-picker);
+  min-inline-size: 0;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.tableWrap:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.table {
+  inline-size: 100%;
+  min-inline-size: var(--sg-size-table-min);
+  border-collapse: collapse;
+  font-size: var(--sg-font-small);
+}
+
+.table th,
+.table td {
+  padding: var(--sg-space-10) var(--sg-space-6);
+  text-align: start;
+}
+
+.table thead th {
+  padding: var(--sg-space-8) var(--sg-space-6);
+  font-size: var(--sg-font-secondary);
+  font-weight: 600;
+  color: var(--sg-muted);
+  border-block-end: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.table tbody th {
+  font-weight: 700;
+}
+
+.table tbody tr + tr > * {
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.ok {
+  color: var(--sg-ok);
+  font-weight: 600;
+}
+
+.warn {
+  color: var(--sg-warn);
+  font-weight: 600;
+}
+
+/* A shortfall in a list line: the colour only, as A07 draws it. */
+.warnText {
+  color: var(--sg-warn);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading-3);
+  font-weight: 700;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.listRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sg-space-12);
+  padding: var(--sg-space-10) var(--sg-space-2);
+  border-block-end: var(--sg-border-thin) solid var(--sg-line);
+  font-size: var(--sg-font-small);
+}
+
+.listRow strong {
+  font-weight: 700;
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

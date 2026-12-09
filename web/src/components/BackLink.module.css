@@ -1,0 +1,24 @@
+/* A back link (A01-Overview gap filling, A02-AutoDraft). Tokens only; logical properties only. */
+.backLink {
+  align-self: flex-start;
+  min-block-size: var(--sg-size-touch);
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-4);
+  padding-inline: var(--sg-space-10) var(--sg-space-4);
+  color: var(--sg-primary);
+  font-size: var(--sg-font-body);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+@media print {
+  .backLink {
+    display: none;
+  }
+}

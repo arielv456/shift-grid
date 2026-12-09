@@ -1,0 +1,6 @@
+/* Keyboard focus must never land under the sticky page header or the bottom bar (WCAG 2.2, 2.4.11). */
+/* In rem, because the header and the bar grow with the reader's text size (text at 200%). */
+html {
+  scroll-padding-block: var(--sg-scroll-header)
+    calc(var(--sg-scroll-bottom-bar) + env(safe-area-inset-bottom, 0px));
+}

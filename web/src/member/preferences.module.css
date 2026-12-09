@@ -1,0 +1,142 @@
+/* Marking preferences (M04-Preferences). Tokens only; logical properties. The day columns reuse the
+   board's (member.module.css). */
+.summaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-12);
+}
+
+.summaryTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading-3);
+  font-weight: 700;
+}
+
+.chipIcon {
+  flex: none;
+}
+
+/* What the marks mean, and the warning under it: one live region. */
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-12);
+}
+
+.warning {
+  margin: 0;
+  padding: var(--sg-space-10) var(--sg-space-12);
+  border-radius: var(--sg-radius-control);
+  background: var(--sg-warn-soft);
+  color: var(--sg-warn);
+  font-size: var(--sg-font-small);
+}
+
+/* One shift: a card with its line and the three marks. */
+.shift {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-8);
+  padding: var(--sg-space-12);
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-surface);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+}
+
+.shiftTitle {
+  font-size: var(--sg-font-small);
+  font-weight: 700;
+}
+
+.shiftDetail {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sg-space-4);
+}
+
+.option {
+  position: relative;
+  min-block-size: var(--sg-size-touch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sg-space-4);
+  border: var(--sg-border-strong) solid var(--sg-line-strong);
+  border-radius: var(--sg-radius-menu-item);
+  background: transparent;
+  color: var(--sg-muted);
+  font-size: var(--sg-font-nav);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.option:has(input:focus-visible) {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.option:has(input:disabled) {
+  cursor: not-allowed;
+  color: var(--sg-muted);
+  opacity: 0.5;
+}
+
+/* The chosen mark: its own colour, fill and border, and the radio's checked state for screen readers. */
+.on_prefer {
+  border-color: var(--sg-ok);
+  background: var(--sg-ok-soft);
+  color: var(--sg-ok);
+}
+
+.on_can {
+  border-color: var(--sg-text);
+  background: var(--sg-surface-2);
+  color: var(--sg-text);
+}
+
+.on_cannot {
+  border-color: var(--sg-danger);
+  background: var(--sg-danger-soft);
+  color: var(--sg-danger);
+}
+
+/* Read by screen readers, not shown: the day beside each shift's line. */
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Not shown but focusable: the native radio behind each mark. */
+.radio {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  /* Desktop: seven narrow columns, the three marks stacked. */
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

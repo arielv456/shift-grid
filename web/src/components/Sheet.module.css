@@ -1,0 +1,66 @@
+/* A bottom sheet on a phone, a centred 520px dialog on a desktop. */
+.inner {
+  align-items: flex-end;
+  padding: 0;
+}
+
+/* Mantine sizes the content with flex-basis; a phone sheet spans the full width. */
+.content {
+  flex: 0 0 100%;
+  max-inline-size: 100%;
+  border-radius: var(--sg-radius-card) var(--sg-radius-card) 0 0;
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  line-height: normal;
+}
+
+.header {
+  min-block-size: 0;
+  padding: var(--sg-space-22) var(--sg-space-20) 0;
+  background: var(--sg-surface);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--sg-font-heading-2);
+  font-weight: 700;
+  line-height: normal;
+}
+
+/* The last button stays above the phone's home indicator. */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-12);
+  padding: var(--sg-space-12) var(--sg-space-20)
+    calc(var(--sg-space-24) + env(safe-area-inset-bottom, 0px));
+}
+
+/* What the sheet is about, for example the shift's day and hours. */
+.line {
+  margin: 0;
+  border-radius: var(--sg-radius-control);
+  padding: var(--sg-space-10) var(--sg-space-12);
+  background: var(--sg-surface-2);
+  font-size: var(--sg-font-small);
+  font-weight: 600;
+}
+
+.text {
+  margin: 0;
+  font-size: var(--sg-font-body);
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+@media (min-width: 900px) {
+  .inner {
+    align-items: center;
+    padding: var(--sg-space-24);
+  }
+
+  .content {
+    flex: 0 0 var(--sg-size-dialog);
+    border-radius: var(--sg-radius-card);
+  }
+}

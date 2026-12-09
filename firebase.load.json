@@ -1,0 +1,16 @@
+{
+  "functions": [
+    {
+      "source": "functions/lib-load",
+      "codebase": "load",
+      "runtime": "nodejs24",
+      "ignore": ["node_modules"]
+    }
+  ],
+  "emulators": {
+    "singleProjectMode": true,
+    "firestore": { "port": 8080 },
+    "functions": { "port": 5001 },
+    "ui": { "enabled": false }
+  }
+}

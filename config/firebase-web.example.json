@@ -1,0 +1,9 @@
+{
+  "comment": "Firebase web config. This example points at the emulator project; `npm install` copies it to config/firebase-web.local.json (gitignored) when that file is missing. For a real deploy, fill the local file from the Firebase console (D-239). Public by design once deployed — protection is App Check, Security Rules and API-key restrictions (D-091).",
+  "apiKey": "demo-api-key",
+  "projectId": "demo-shift-grid",
+  "appId": "1:000000000000:web:0000000000000000000000",
+  "messagingSenderId": "000000000000",
+  "siteOrigin": "https://demo-shift-grid.web.app",
+  "vapidKey": ""
+}

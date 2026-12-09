@@ -1,0 +1,24 @@
+/* A link box (A04-Members, invites): the address left-to-right on a tinted background. */
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-8);
+}
+
+.link {
+  flex: 1 1 100%;
+  border-radius: var(--sg-radius-menu-item);
+  padding: var(--sg-space-12) var(--sg-space-14);
+  background: var(--sg-surface-2);
+  font-size: var(--sg-font-secondary);
+  direction: ltr;
+  text-align: start;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.result {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}

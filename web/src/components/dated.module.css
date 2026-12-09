@@ -1,0 +1,52 @@
+/* A shift's date in the display face, and the highlighter for your own shift. Tokens only. */
+.date {
+  flex: none;
+  min-inline-size: var(--sg-size-avatar);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline-end: var(--sg-space-12);
+  border-inline-end: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.dateNumber {
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-font-display-date);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.dayName {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+  line-height: 1.5;
+}
+
+.marked {
+  align-self: flex-start;
+  position: relative;
+  z-index: 0;
+  padding: 0 var(--sg-space-4);
+  color: var(--sg-on-mark);
+  font-weight: 700;
+  /* "category HH:MM–HH:MM" is short; broken after the dash it reads backwards in RTL. */
+  white-space: nowrap;
+}
+
+.wraps {
+  white-space: normal;
+}
+
+.time {
+  white-space: nowrap;
+}
+
+.marked::before {
+  content: '';
+  position: absolute;
+  inset: var(--sg-space-2) calc(-1 * var(--sg-space-2)) 0;
+  z-index: -1;
+  background: var(--sg-mark);
+  border-radius: var(--sg-space-2);
+  transform: skewX(-8deg) rotate(-1deg);
+}

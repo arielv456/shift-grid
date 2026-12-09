@@ -1,0 +1,111 @@
+/* M06-Profile: the notifications grid, the org list and the account actions. */
+.grid {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.grid th,
+.grid td {
+  padding: var(--sg-space-10) var(--sg-space-4);
+  border-block-end: var(--sg-border-thin) solid var(--sg-line);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.grid tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+.grid thead th {
+  inline-size: var(--sg-size-roster-cell);
+  font-size: var(--sg-font-secondary);
+  font-weight: 600;
+  color: var(--sg-muted);
+}
+
+.grid .groupText {
+  text-align: start;
+  font-weight: inherit;
+}
+
+.groupTitle {
+  display: block;
+  font-size: var(--sg-font-body);
+  font-weight: 600;
+}
+
+.groupText > :last-child {
+  display: block;
+}
+
+/* The whole cell is the touch target; the box itself takes the primary colour. */
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--sg-size-touch);
+  min-block-size: var(--sg-size-touch);
+  cursor: pointer;
+}
+
+.check {
+  inline-size: var(--sg-size-icon-medium);
+  block-size: var(--sg-size-icon-medium);
+  margin: 0;
+  accent-color: var(--sg-primary);
+  cursor: pointer;
+}
+
+.check[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.always {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sg-space-3);
+  font-size: var(--sg-font-nav);
+  color: var(--sg-muted);
+}
+
+.check:focus-visible,
+.deleteLink:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.note {
+  padding-block-start: var(--sg-space-8);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-16);
+}
+
+.orgRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sg-space-8);
+  font-size: var(--sg-font-body);
+}
+
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-8);
+}
+
+.deleteLink {
+  align-self: center;
+  min-block-size: var(--sg-size-touch);
+  border: 0;
+  background: transparent;
+  color: var(--sg-danger);
+  font-family: inherit;
+  font-size: var(--sg-font-body);
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -1,0 +1,29 @@
+.tile {
+  flex: none;
+  inline-size: var(--sg-size-mark);
+  block-size: var(--sg-size-mark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--sg-radius-logo);
+}
+
+.day {
+  background: var(--sg-day-part-soft);
+  color: var(--sg-day-part);
+}
+
+.evening {
+  background: var(--sg-evening-part-soft);
+  color: var(--sg-evening-part);
+}
+
+.night {
+  background: var(--sg-night-part-soft);
+  color: var(--sg-night-part);
+}
+
+/* A full or blocked shift: the tile steps back with the card, its icon still visible. */
+.muted {
+  background: var(--sg-surface);
+}

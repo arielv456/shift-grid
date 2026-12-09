@@ -1,0 +1,163 @@
+/* The admin dashboard. Tokens only; logical properties. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-16);
+}
+
+/* Period cards: one column on a phone, two side by side on a desktop. */
+.periods {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sg-space-16);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .periods {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading-3);
+  font-weight: 700;
+}
+
+.subTitle {
+  margin: 0;
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows > li + li {
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+/* A row waiting for an answer: the words, then "approve" and "decline" — below on a phone, at the end on a
+   desktop. */
+.waitRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-10);
+  padding-block: var(--sg-space-12);
+}
+
+.waitText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-4);
+  min-inline-size: 0;
+}
+
+.waitActions {
+  display: flex;
+  gap: var(--sg-space-8);
+}
+
+.waitActions > * {
+  flex: 1;
+}
+
+@media (min-width: 900px) {
+  .waitRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .waitActions > * {
+    flex: none;
+  }
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sg-space-12);
+}
+
+.cardName {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sg-space-6);
+  min-inline-size: 0;
+}
+
+.toPeriod {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sg-space-4);
+  min-block-size: var(--sg-size-touch);
+  color: var(--sg-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.toPeriod:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+  border-radius: var(--sg-radius-menu-item);
+}
+
+/* Two figures in one strip, a hairline between them (the period page's strip, two wide). */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sg-border-thin);
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-line);
+  overflow: hidden;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-4);
+  padding: var(--sg-space-12) var(--sg-space-14);
+  background: var(--sg-surface);
+}
+
+.figure {
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-font-display-date);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.figureWarn {
+  color: var(--sg-warn);
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+}
+
+.shiftText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+  min-inline-size: 0;
+}

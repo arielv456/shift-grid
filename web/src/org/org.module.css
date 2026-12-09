@@ -1,0 +1,318 @@
+/* Pieces the org, admin and super-admin screens share (A04-Members, A05-Settings, P01-Orgs). */
+.cardTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading-3);
+  font-weight: 700;
+}
+
+.line {
+  margin: 0;
+  font-size: var(--sg-font-body);
+}
+
+.muted {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+  line-height: 1.5;
+}
+
+.subhead {
+  font-size: var(--sg-font-small);
+  font-weight: 600;
+}
+
+/* A title with its action on the other side; the action drops below when there is no room. */
+.between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-8);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8);
+}
+
+/* One, two or three columns of cards: one on a phone, the number named on a desktop. */
+.grid2,
+.grid3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sg-space-12);
+  align-items: start;
+}
+
+/* A list inside a card: rows separated by a line, the name first and the rest after it. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rowItem {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-10);
+  padding-block: var(--sg-space-10);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.rowName {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--sg-font-body);
+  overflow-wrap: anywhere;
+}
+
+.rowMeta {
+  font-size: var(--sg-font-secondary);
+  font-weight: 400;
+  color: var(--sg-muted);
+}
+
+/* The end of a list row: a figure over its label (shift types on a phone). */
+.rowEnd {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sg-space-2);
+}
+
+.archived {
+  opacity: 0.6;
+}
+
+/* A link that is shown left-to-right inside the right-to-left page. */
+.link {
+  border-radius: var(--sg-radius-menu-item);
+  padding: var(--sg-space-12) var(--sg-space-14);
+  background: var(--sg-surface-2);
+  font-size: var(--sg-font-secondary);
+  direction: ltr;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.search {
+  flex: 1 1 var(--sg-size-flex-search);
+  min-block-size: var(--sg-size-button-secondary);
+  padding-inline: var(--sg-space-14);
+  border: var(--sg-border-strong) solid var(--sg-line-strong);
+  border-radius: var(--sg-radius-menu-item);
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  font-family: inherit;
+  font-size: var(--sg-font-body);
+}
+
+.search:focus-visible,
+.memberCard:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+/* The members as one ruled list — a box with hairlines between rows, not a card per member. */
+.memberList {
+  display: flex;
+  flex-direction: column;
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-surface);
+  overflow: hidden;
+}
+
+/* A member in the list: the whole row is the link to that member. */
+.memberCard {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-12);
+  min-block-size: var(--sg-size-touch);
+  padding: var(--sg-space-12) var(--sg-space-14);
+  color: var(--sg-text);
+  text-decoration: none;
+}
+
+.memberCard + .memberCard {
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.chevron {
+  flex: none;
+  color: var(--sg-muted);
+}
+
+.memberText {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+  font-size: var(--sg-font-body);
+  overflow-wrap: anywhere;
+}
+
+/* A request with its two answers beside it; they wrap below the name on a narrow screen. */
+.request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-12);
+}
+
+.requestText {
+  flex: 1 1 var(--sg-size-flex-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+  font-size: var(--sg-font-body);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-12);
+}
+
+/* Settings (A05): section buttons in a row that scrolls on a phone, a 200px column on a desktop. */
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-16);
+  align-items: flex-start;
+}
+
+/* On a phone the section chips wrap onto more lines: a sideways strip cut the last one at the edge. */
+.sectionNav {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-6);
+}
+
+.sectionButton {
+  flex: 1 1 auto;
+  min-block-size: var(--sg-size-touch);
+  padding-inline: var(--sg-space-14);
+  border: 0;
+  border-block-end: var(--sg-border-indicator) solid transparent;
+  border-radius: var(--sg-radius-menu-item);
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  font-family: inherit;
+  font-size: var(--sg-font-small);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* The current section is marked by a line as well as by colour. */
+.sectionButton[aria-current='true'] {
+  background: var(--sg-primary-soft);
+  color: var(--sg-primary);
+  border-block-end-color: var(--sg-primary);
+}
+
+.sectionButton:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: calc(-1 * var(--sg-border-focus));
+}
+
+.sectionBody {
+  flex: 999 1 var(--sg-size-flex-body);
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-16);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  min-inline-size: var(--sg-size-table-min);
+  border-collapse: collapse;
+  font-size: var(--sg-font-small);
+}
+
+.table th {
+  padding: var(--sg-space-8) var(--sg-space-6);
+  font-size: var(--sg-font-secondary);
+  font-weight: 600;
+  color: var(--sg-muted);
+  text-align: start;
+}
+
+.table tbody th {
+  padding: var(--sg-space-10) var(--sg-space-6);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+  font-size: var(--sg-font-small);
+  color: var(--sg-text);
+}
+
+.table td {
+  padding: var(--sg-space-10) var(--sg-space-6);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sg-space-12);
+  border-radius: var(--sg-radius-control);
+  padding: var(--sg-space-12) var(--sg-space-14);
+  background: var(--sg-surface-2);
+  font-size: var(--sg-font-small);
+}
+
+@media (min-width: 900px) {
+  .grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sg-space-16);
+  }
+
+  .grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sectionNav {
+    flex: 0 0 var(--sg-size-section-menu);
+    flex-direction: column;
+  }
+
+  .sectionButton {
+    text-align: start;
+    border-block-end: 0;
+    border-inline-start: var(--sg-border-indicator) solid transparent;
+    background: transparent;
+  }
+
+  .sectionButton[aria-current='true'] {
+    border-inline-start-color: var(--sg-primary);
+  }
+}

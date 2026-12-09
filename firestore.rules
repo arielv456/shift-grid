@@ -1,0 +1,194 @@
+rules_version = '2';
+
+// Reads follow the access table, row by row; `functions/test/isolation/matrix.ts` is the same table
+// as tests, and a path is opened here only together with its row in RULES_OPEN.
+// Writes are closed forever: the client writes only through callables.
+//
+// Membership comes from one document, `orgs/{orgId}/access/{uid}`, never from Auth custom claims and never
+// from the role written in `members` or `memberships`. A `pending` or `left` access document, or a
+// disabled org, grants nothing.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isPlatformAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/platformAdmins/$(request.auth.uid));
+    }
+    function accessPath(orgId) {
+      return /databases/$(database)/documents/orgs/$(orgId)/access/$(request.auth.uid);
+    }
+    function isOrgActive(orgId) {
+      return get(/databases/$(database)/documents/orgs/$(orgId)).data.status == 'active';
+    }
+    // An active member of an active org, whatever the role.
+    function isMember(orgId) {
+      return isSignedIn()
+        && exists(accessPath(orgId))
+        && get(accessPath(orgId)).data.status == 'active'
+        && isOrgActive(orgId);
+    }
+    function isAdmin(orgId) {
+      return isMember(orgId) && get(accessPath(orgId)).data.role == 'admin';
+    }
+    // The caller is the member the document is about.
+    function isTheMember(orgId, memberId) {
+      return isMember(orgId) && get(accessPath(orgId)).data.memberId == memberId;
+    }
+
+    // A swap's parties: the members named in from / to / takenBy.
+    function contactsOpenTo(orgId, swap) {
+      return swap.status in ['open', 'pendingAdmin', 'done'] && isSwapParty(orgId, swap);
+    }
+
+    function isSwapParty(orgId, swap) {
+      let me = get(accessPath(orgId)).data.memberId;
+      return isMember(orgId)
+        && (swap.from.memberId == me
+          || (swap.to != null && swap.to.memberId == me)
+          || swap.takenBy == me);
+    }
+
+    // A period members may see. An allow-list, never "not draft": a period with no status,
+    // or one that does not exist, is not published.
+    function isPublished(orgId, periodId) {
+      return get(/databases/$(database)/documents/orgs/$(orgId)/periods/$(periodId)).data.status
+        in ['scheduled', 'active', 'closed', 'archived'];
+    }
+
+    // Everything not matched below stays closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Platform level
+    match /platformAdmins/{uid} {
+      allow read: if isPlatformAdmin();
+    }
+    match /platform/{document=**} {
+      allow read: if isPlatformAdmin();
+    }
+    match /users/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+
+      match /memberships/{orgId} {
+        allow read: if isSignedIn() && request.auth.uid == uid;
+      }
+      // Only whether a link exists and when it was made; the link itself is shown once.
+      match /calendarFeed/{doc} {
+        allow get: if isSignedIn() && request.auth.uid == uid;
+      }
+    }
+
+    match /orgs/{orgId} {
+      // One org at a time: nobody lists orgs (the user's own list is `users/{uid}/memberships`).
+      allow get: if isMember(orgId);
+
+      // Members
+      // A join request is the admins' business: members read only members who are, or were, in the org
+      // (an allow-list of statuses, so a member's query must name them).
+      match /members/{memberId} {
+        allow read: if isAdmin(orgId)
+          || (isMember(orgId) && resource.data.status in ['active', 'left']);
+      }
+      match /memberPrivate/{memberId} {
+        allow get: if isAdmin(orgId) || isTheMember(orgId, memberId);
+        allow list: if isAdmin(orgId);
+      }
+      match /memberAdminNotes/{memberId} {
+        allow read: if isAdmin(orgId);
+      }
+
+      // Shift setup
+      match /categories/{id} {
+        allow read: if isMember(orgId);
+      }
+      match /qualifications/{id} {
+        allow read: if isMember(orgId);
+      }
+      match /posts/{id} {
+        allow read: if isMember(orgId);
+      }
+      match /shiftTypes/{id} {
+        allow read: if isMember(orgId);
+      }
+      match /holidays/{date} {
+        allow read: if isMember(orgId);
+      }
+      match /invites/{id} {
+        allow read: if isAdmin(orgId);
+      }
+      // The org's own Gmail account: its address and status for admins. The sealed App
+      // Password and the day counters (`mailSecret`) match nothing here, so they stay closed to everyone.
+      match /mailSender/{doc} {
+        allow read: if isAdmin(orgId);
+      }
+
+      // Periods. A draft and everything under it is the admins'; a member's query must
+      // name the published statuses.
+      match /periods/{periodId} {
+        allow read: if isAdmin(orgId)
+          || (isMember(orgId)
+            && resource.data.status in ['scheduled', 'active', 'closed', 'archived']);
+
+        match /admin/{name} {
+          allow read: if isAdmin(orgId);
+        }
+        // A member's own limits and progress are theirs and the admins'.
+        match /overrides/{memberId} {
+          allow get: if isAdmin(orgId)
+            || (isTheMember(orgId, memberId) && isPublished(orgId, periodId));
+          allow list: if isAdmin(orgId);
+        }
+        match /memberStates/{memberId} {
+          allow get: if isAdmin(orgId)
+            || (isTheMember(orgId, memberId) && isPublished(orgId, periodId));
+          allow list: if isAdmin(orgId);
+        }
+        match /shifts/{shiftId} {
+          allow read: if isAdmin(orgId) || (isMember(orgId) && isPublished(orgId, periodId));
+
+          match /admin/{name} {
+            allow read: if isAdmin(orgId);
+          }
+        }
+        // A turns stage's state: the order is public to active members of a published period; it
+        // holds no reason for any skip.
+        match /rounds/{stageId} {
+          allow read: if isAdmin(orgId) || (isMember(orgId) && isPublished(orgId, periodId));
+        }
+        // A member's marks for a preferences stage are theirs and the admins'.
+        match /preferences/{memberId} {
+          allow get: if isAdmin(orgId)
+            || (isTheMember(orgId, memberId) && isPublished(orgId, periodId));
+          allow list: if isAdmin(orgId);
+        }
+        // Auto-assign drafts: admins only.
+        match /drafts/{draftId} {
+          allow read: if isAdmin(orgId);
+        }
+      }
+
+      // Swaps: admins and the parties; an open giveaway is for every active member (the open-shifts
+      // board), but its phones stay with the parties and admins, never wider.
+      match /swaps/{swapId} {
+        allow read: if isAdmin(orgId)
+          || isSwapParty(orgId, resource.data)
+          || (isMember(orgId) && resource.data.type == 'giveaway' && resource.data.status == 'open');
+        // The sides read the phones while the swap is open, waiting for an admin, or done; once it is
+        // declined, cancelled or expired they no longer can, so offering and withdrawing collects
+        // nothing.
+        match /private/{name} {
+          allow get: if name == 'contacts'
+            && (isAdmin(orgId)
+              || contactsOpenTo(orgId,
+                get(/databases/$(database)/documents/orgs/$(orgId)/swaps/$(swapId)).data));
+        }
+      }
+      match /audit/{id} {
+        allow read: if isAdmin(orgId);
+      }
+    }
+  }
+}

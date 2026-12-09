@@ -1,0 +1,52 @@
+/* One box, hairlines between its rows. Tokens only; logical properties. */
+.list {
+  display: flex;
+  flex-direction: column;
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-surface);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-12);
+  padding: var(--sg-space-14) var(--sg-space-16);
+}
+
+.row + .row,
+.day + .row,
+.row + .day {
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+/* A shift's row: its part of the day as the edge at the start (partTone.module.css sets --part). */
+.parted {
+  border-inline-start: var(--sg-border-indicator) solid var(--part);
+}
+
+.muted {
+  opacity: 0.6;
+}
+
+/* A day's header: the date and the day's name on one line, on the quiet ground. */
+.day {
+  margin: 0;
+  padding: var(--sg-space-6) var(--sg-space-16);
+  background: var(--sg-surface-2);
+  font-size: var(--sg-font-secondary);
+}
+
+.day > * {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--sg-space-8);
+  border-inline-end: 0;
+  min-inline-size: 0;
+}
+
+.holy {
+  background: var(--sg-holy-soft);
+  color: var(--sg-holy);
+}

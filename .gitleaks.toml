@@ -1,0 +1,18 @@
+# gitleaks config (D-077): default rules, plus two narrow allowlists.
+# Only the browser API key (D-091) and the Web Push public key (I-5, D-226) in the public Firebase web
+# config are exempt; every other rule still runs on those files, so a pasted service-account key would
+# be caught.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public Firebase browser API key in the web config"
+condition = "AND"
+paths = ['''^config/firebase-web\.[a-z]+\.json$''']
+regexes = ['''AIza[0-9A-Za-z_-]{35}''']
+
+[[allowlists]]
+description = "Public Web Push (VAPID) key in the web config: an uncompressed P-256 point, base64url"
+condition = "AND"
+paths = ['''^config/firebase-web\.[a-z]+\.json$''']
+regexes = ['''^B[0-9A-Za-z_-]{86}$''']

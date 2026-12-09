@@ -1,0 +1,174 @@
+/* The first-period guide: built from the approved components; one step at a time, the progress
+   in words and in a bar (never the bar alone), the step's buttons at the bottom of its card. */
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-8);
+}
+
+.progressText {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  font-weight: 600;
+  color: var(--sg-muted);
+}
+
+.bar {
+  display: flex;
+  gap: var(--sg-space-4);
+}
+
+.segment {
+  flex: 1 1 0;
+  block-size: var(--sg-space-6);
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-line);
+}
+
+.segment[data-done='true'] {
+  background: var(--sg-primary);
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: var(--sg-font-headline);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-8);
+  padding-block-start: var(--sg-space-8);
+}
+
+@media (min-width: 900px) {
+  .footer {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+  }
+}
+
+/* A recurring shift waiting to be saved: its fields in a card of its own, with a remove button. */
+.draftHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-8);
+}
+
+.draftTitle {
+  margin: 0;
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+}
+
+/* One way to get shifts, as a large radio card: the title, what it means, and when it runs. */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-10);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sg-space-4) var(--sg-space-12);
+  align-items: start;
+  padding: var(--sg-space-14);
+  border: var(--sg-border-thin) solid var(--sg-line-strong);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-surface);
+  cursor: pointer;
+}
+
+.option:has(:checked) {
+  border: var(--sg-border-strong) solid var(--sg-primary);
+  background: var(--sg-primary-soft);
+}
+
+.option:has(:focus-visible) {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.radio {
+  grid-row: 1 / span 3;
+  inline-size: var(--sg-size-checkbox);
+  block-size: var(--sg-size-checkbox);
+  margin: 0;
+  accent-color: var(--sg-primary);
+}
+
+.optionText {
+  grid-column: 2;
+  font-size: var(--sg-font-secondary);
+  line-height: 1.5;
+}
+
+.optionTitle {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-8);
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+}
+
+/* The summary before publishing: a label above its value, one per row. */
+/* What will be saved as a ruled box, the label at the start of each row and the value at its end. */
+.summary {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-surface);
+  overflow: hidden;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sg-space-12);
+  padding: var(--sg-space-12) var(--sg-space-16);
+}
+
+.summaryRow + .summaryRow {
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.summaryRow dt {
+  flex: none;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.summaryRow dd {
+  margin: 0;
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+  text-align: end;
+}
+
+/* A part still missing reads in the warning colour, and says so in words. */
+.summaryRow dd[data-missing] {
+  color: var(--sg-warn);
+}
+
+.doneIcon {
+  display: flex;
+  justify-content: center;
+  color: var(--sg-ok);
+}
+
+/* A draft, not yet published: the icon is quiet, not a success. */
+.doneIcon[data-tone='draft'] {
+  color: var(--sg-muted);
+}

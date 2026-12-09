@@ -1,0 +1,110 @@
+/* The period editor's four steps: a number or a check, the step's name, one line on what is set
+   or missing, and an arrow. Rows are links the full width of the list. Tokens only; logical properties. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li + li {
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-12);
+  min-block-size: var(--sg-size-touch);
+  padding-block: var(--sg-space-12);
+  color: var(--sg-text);
+  text-decoration: none;
+}
+
+.row:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+  border-radius: var(--sg-radius-menu-item);
+}
+
+.badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--sg-size-admin-icon);
+  block-size: var(--sg-size-admin-icon);
+  border-radius: var(--sg-radius-pill);
+  background: var(--sg-surface-2);
+  color: var(--sg-muted);
+  font-weight: 700;
+}
+
+.badge[data-state='done'] {
+  background: var(--sg-ok-soft);
+  color: var(--sg-ok);
+}
+
+.badge[data-state='todo'] {
+  background: var(--sg-warn-soft);
+  color: var(--sg-warn);
+}
+
+.words {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+}
+
+.name {
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+}
+
+.text {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.text[data-state='todo'] {
+  color: var(--sg-warn);
+}
+
+.chevron {
+  flex: none;
+  color: var(--sg-muted);
+}
+
+/* Under a published period's live status: the steps sit in a card with a title, two to a row on
+   a desktop. */
+.settingsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-8);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading-3);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .compact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--sg-space-24);
+  }
+
+  .compact li + li {
+    border-block-start: none;
+  }
+
+  .compact li:nth-child(n + 3) {
+    border-block-start: var(--sg-border-thin) solid var(--sg-line);
+  }
+}

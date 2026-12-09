@@ -1,0 +1,247 @@
+/* M05-Swaps: requests, open shifts and proposing a swap. Tokens only; logical properties only. */
+.columns {
+  display: grid;
+  gap: var(--sg-space-16);
+}
+
+.grid {
+  display: grid;
+  gap: var(--sg-space-12);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-12);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--sg-font-heading3);
+  font-weight: 700;
+  color: var(--sg-text);
+}
+
+.intro {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+/* The way to propose a swap, under the two tabs: the line, then its button, wrapping on a phone. */
+.proposeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-8);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+  color: var(--sg-text);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sg-space-8);
+}
+
+/* The two sides of an exchange as ruled, dated rows — no tinted panels. */
+.sides {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-cell);
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-12);
+  padding: var(--sg-space-10) var(--sg-space-12);
+}
+
+.side + .side {
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.sideText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+}
+
+.sideLabel {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-6);
+  margin: 0;
+  font-size: var(--sg-font-small);
+}
+
+.ok {
+  color: var(--sg-ok);
+}
+
+.warn {
+  color: var(--sg-warn);
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sg-space-8);
+}
+
+.start {
+  align-self: flex-start;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sg-space-8);
+  padding-block: var(--sg-space-12);
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+  font-size: var(--sg-font-small);
+  color: var(--sg-text);
+}
+
+.historyRow:last-child {
+  border-block-end: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.historyStatus {
+  color: var(--sg-muted);
+}
+
+.historyDone {
+  color: var(--sg-ok);
+}
+
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-12);
+  padding: var(--sg-space-18);
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-surface);
+}
+
+.offerOff {
+  background: var(--sg-surface-2);
+  border-color: transparent;
+  color: var(--sg-muted);
+}
+
+.offerMain {
+  flex: 1 1 var(--sg-size-flex-shift);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+  font-size: var(--sg-font-small);
+}
+
+.offerTitle {
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+  color: var(--sg-text);
+}
+
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sg-space-5);
+  font-size: var(--sg-font-nav);
+  font-weight: 600;
+}
+
+.subtle {
+  color: var(--sg-muted);
+  font-size: var(--sg-font-secondary);
+}
+
+.warnBox {
+  margin: 0;
+  padding: var(--sg-space-12) var(--sg-space-14);
+  border-radius: var(--sg-radius-control);
+  background: var(--sg-warn-soft);
+  color: var(--sg-text);
+  font-size: var(--sg-font-small);
+}
+
+.stepLabel {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.candidate {
+  inline-size: 100%;
+  min-block-size: var(--sg-size-swap-candidate);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-8);
+  padding: var(--sg-space-10) var(--sg-space-14);
+  border: var(--sg-border-strong) solid var(--sg-line-strong);
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-surface);
+  color: var(--sg-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.candidate:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.candidateChosen {
+  background: var(--sg-primary-soft);
+  border-color: var(--sg-primary);
+}
+
+.candidate:disabled {
+  background: var(--sg-surface-2);
+  border-color: transparent;
+  color: var(--sg-muted);
+  cursor: default;
+}
+
+@media (min-width: 900px) {
+  .columns,
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

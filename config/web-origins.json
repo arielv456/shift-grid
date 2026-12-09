@@ -1,0 +1,23 @@
+{
+  "comment": "The only third-party origins the web app may load or connect to. Read by check:third-party, which also verifies the CSP in firebase.json. authDomain is the site's own domain, so the auth handler is 'self'.",
+  "thirdPartyScripts": [
+    "https://apis.google.com",
+    "https://accounts.google.com",
+    "https://www.google.com/recaptcha/",
+    "https://www.gstatic.com/recaptcha/"
+  ],
+  "frames": ["https://accounts.google.com", "https://www.google.com/recaptcha/"],
+  "connect": [
+    "https://firestore.googleapis.com",
+    "https://firebaseinstallations.googleapis.com",
+    "https://identitytoolkit.googleapis.com",
+    "https://securetoken.googleapis.com",
+    "https://content-firebaseappcheck.googleapis.com",
+    "https://fcmregistrations.googleapis.com",
+    "https://fcm.googleapis.com",
+    "https://*.cloudfunctions.net",
+    "https://www.google.com/recaptcha/"
+  ],
+  "linksComment": "Outbound links the user follows to another site, opened in a new tab with no referrer. They load nothing into the app, so they are not in the CSP: Google Calendar's event template and WhatsApp's share link.",
+  "links": ["https://calendar.google.com/calendar/render", "https://wa.me/"]
+}

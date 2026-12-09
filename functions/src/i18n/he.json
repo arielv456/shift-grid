@@ -1,0 +1,288 @@
+{
+  "template": {
+    "category": {
+      "day": "יום",
+      "evening": "ערב",
+      "night": "לילה",
+      "shabbatHoliday": "שבת/חג"
+    },
+    "quota": {
+      "day": "יום",
+      "eveningOrNight": "ערב או לילה",
+      "shabbatHoliday": "שבת/חג"
+    },
+    "terms": {
+      "member": "שומר",
+      "memberPlural": "שומרים"
+    },
+    "formerMember": "חבר לשעבר",
+    "newMember": "חבר חדש"
+  },
+  "push": {
+    "test": {
+      "title": "בדיקת התראות",
+      "body": "ההתראה הגיעה. אפשר לחזור לאפליקציה."
+    }
+  },
+  "email": {
+    "test": {
+      "subject": "בדיקת דואר מ-shift-grid",
+      "body": "ההודעה הזאת נשלחה כדי לבדוק שדואר מהמערכת מגיע לתיבה, בעברית ומימין לשמאל.",
+      "link": "פתיחת האתר"
+    }
+  },
+  "notify": {
+    "link": "פתיחת האתר",
+    "footer": "ההודעה נשלחה מ-shift-grid. אפשר לשנות את ההתראות בפרופיל באתר.",
+    "shift.assignedByAdmin": {
+      "push": {
+        "title": "{org}: שיבוץ חדש",
+        "body": "שובצתם למשמרת {day} {hours} · {post}"
+      },
+      "email": {
+        "subject": "שיבוץ חדש: {day} {hours}",
+        "body": "המנהלים ב{org} שיבצו אתכם למשמרת {day} {hours} · {post}, בתקופה {period}."
+      }
+    },
+    "shift.removedByAdmin": {
+      "push": {
+        "title": "{org}: הסרה ממשמרת",
+        "body": "הוסרתם מהמשמרת {day} {hours} · {post}"
+      },
+      "email": {
+        "subject": "הסרה ממשמרת: {day} {hours}",
+        "body": "המנהלים ב{org} הסירו אתכם מהמשמרת {day} {hours} · {post}, בתקופה {period}."
+      }
+    },
+    "shift.cancelledByRuleChange": {
+      "push": {
+        "title": "{org}: משמרת בוטלה",
+        "body": "המשמרת {day} {hours} · {post} בוטלה בעקבות שינוי בחוקים"
+      },
+      "email": {
+        "subject": "משמרת בוטלה: {day} {hours}",
+        "body": "המשמרת {day} {hours} · {post} בתקופה {period} בוטלה, כי החוקים של התקופה השתנו. אפשר לבחור משמרת אחרת באתר."
+      }
+    },
+    "shift.deleted": {
+      "push": {
+        "title": "{org}: משמרת נמחקה",
+        "body": "המשמרת {day} {hours} · {post} נמחקה"
+      },
+      "email": {
+        "subject": "משמרת נמחקה: {day} {hours}",
+        "body": "המשמרת {day} {hours} · {post} נמחקה מהתקופה {period}. אפשר לבחור משמרת אחרת באתר."
+      }
+    },
+    "shift.moved": {
+      "push": {
+        "title": "{org}: שינוי במשמרת",
+        "body": "המשמרת שלכם עכשיו ב{day} {hours} · {post}"
+      },
+      "email": {
+        "subject": "שינוי במשמרת: {day} {hours}",
+        "body": "המשמרת שלכם בתקופה {period} עכשיו ב{day} {hours} · {post}."
+      }
+    },
+    "period.yourShifts": {
+      "push": {
+        "title": "{org}: התקופה פורסמה",
+        "body": "התקופה {period} פורסמה, ויש בה משמרות שלכם"
+      },
+      "email": {
+        "subject": "התקופה {period} פורסמה",
+        "body": "התקופה {period} ב{org} פורסמה, ויש בה משמרות שלכם. כל המשמרות מופיעות באתר."
+      }
+    },
+    "shift.assignedByDraft": {
+      "push": {
+        "title": "{org}: שובצו לכם משמרות",
+        "body": "{count, plural, one {משמרת אחת חדשה} other {# משמרות חדשות}} בתקופה {period}"
+      },
+      "email": {
+        "subject": "שובצו לכם משמרות ב{org}",
+        "body": "בשיבוץ האוטומטי של התקופה {period} שובצו לכם {count, plural, one {משמרת אחת חדשה} other {# משמרות חדשות}}. כל המשמרות מופיעות באתר."
+      }
+    },
+    "admin.autoNotRun": {
+      "push": {
+        "title": "{org}: השיבוץ האוטומטי עוד לא הורץ",
+        "body": "שלב השיבוץ האוטומטי בתקופה {period} מסתיים ב{day} {time}. כדאי להריץ, לבדוק ולפרסם"
+      }
+    },
+    "admin.mailFailed": {
+      "push": {
+        "title": "{org}: החיבור למייל של הארגון נכשל",
+        "body": "Gmail סירב לכניסה לחשבון של הארגון. בינתיים המיילים נשלחים מכתובת המערכת. כדי לחבר שוב: הגדרות ארגון, שליחת מיילים"
+      }
+    },
+    "period.recurringDraft": {
+      "push": {
+        "title": "{org}: טיוטת תקופה חדשה",
+        "body": "נוצרה טיוטה לתקופה {period}. כדאי לבדוק ולפרסם"
+      },
+      "email": {
+        "subject": "טיוטה חדשה: {period}",
+        "body": "נוצרה טיוטה לתקופה {period} מהתקופה החוזרת. כדאי לבדוק אותה ולפרסם."
+      }
+    },
+    "period.autoPublishFailed": {
+      "push": {
+        "title": "{org}: הפרסום האוטומטי נכשל",
+        "body": "התקופה {period} לא פורסמה. פרטים בעורך התקופה"
+      },
+      "email": {
+        "subject": "הפרסום האוטומטי נכשל: {period}",
+        "body": "התקופה {period} לא פורסמה אוטומטית, כי בדיקת ההיתכנות מצאה שגיאות. הפרטים והתיקון בעורך התקופה."
+      }
+    },
+    "period.recurrenceSkipped": {
+      "push": {
+        "title": "{org}: לא נוצרה תקופה חוזרת",
+        "body": "התאריכים {range} כבר תפוסים, ולכן לא נוצרה תקופה"
+      },
+      "email": {
+        "subject": "לא נוצרה תקופה חוזרת",
+        "body": "התקופה החוזרת לא נוצרה, כי התאריכים {range} כבר שייכים לתקופה אחרת."
+      }
+    },
+    "member.left": {
+      "push": {
+        "title": "{org}: עזיבה מהארגון",
+        "body": "{count, plural, =0 {חבר או חברה עזבו את הארגון} one {עזיבה מהארגון: משמרת אחת נפתחה מחדש} other {עזיבה מהארגון: # משמרות נפתחו מחדש}}"
+      },
+      "email": {
+        "subject": "עזיבה מהארגון",
+        "body": "{name} כבר לא בארגון. {count, plural, =0 {לא היו משמרות עתידיות.} one {משמרת עתידית אחת נפתחה מחדש.} other {# משמרות עתידיות נפתחו מחדש.}}"
+      }
+    },
+    "period.completeReminder": {
+      "push": {
+        "title": "{org}: תזכורת",
+        "body": "עוד לא השלמתם את המשמרות לתקופה {period}"
+      },
+      "email": {
+        "subject": "תזכורת: משמרות לתקופה {period}",
+        "body": "עוד לא השלמתם את המשמרות לתקופה {period} ב{org}. אפשר לבחור משמרות באתר."
+      }
+    },
+    "period.stageOpened": {
+      "push": {
+        "title": "{org}: הבחירה נפתחה",
+        "body": "אפשר לבחור משמרות לתקופה {period} עד {day} {time}"
+      },
+      "email": {
+        "subject": "הבחירה נפתחה: {period}",
+        "body": "הבחירה במשמרות לתקופה {period} ב{org} נפתחה. אפשר לבחור עד {day} בשעה {time}."
+      }
+    },
+    "period.stageClosing": {
+      "push": {
+        "title": "{org}: הבחירה נסגרת בקרוב",
+        "body": "עוד לא השלמתם את המשמרות לתקופה {period}. הבחירה נסגרת ב{day} {time}"
+      },
+      "email": {
+        "subject": "הבחירה נסגרת בקרוב: {period}",
+        "body": "עוד לא השלמתם את המשמרות לתקופה {period} ב{org}. הבחירה נסגרת ב{day} בשעה {time}."
+      }
+    },
+    "shift.reminder": {
+      "push": {
+        "title": "{org}: תזכורת למשמרת",
+        "body": "{day} {hours} · {post}"
+      }
+    },
+    "admin.understaffed": {
+      "push": {
+        "title": "{org}: משמרות חסרות",
+        "body": "{missing, plural, one {מקום אחד חסר} other {# מקומות חסרים}} ב{shifts, plural, one {משמרת אחת} other {# משמרות}} ב-{withinHours} השעות הקרובות"
+      },
+      "email": {
+        "subject": "משמרות חסרות ב{org}",
+        "body": "{missing, plural, one {מקום אחד חסר} other {# מקומות חסרים}} ב{shifts, plural, one {משמרת אחת} other {# משמרות}} ב-{withinHours} השעות הקרובות. הפרטים בתמונת המצב באתר."
+      }
+    },
+    "member.joinRequest": {
+      "push": {
+        "title": "{org}: בקשת הצטרפות",
+        "body": "בקשת הצטרפות חדשה מחכה לאישור"
+      }
+    },
+    "swap.request": {
+      "push": {
+        "title": "{org}: בקשת החלפה",
+        "body": "בקשה להחליף את המשמרת {day} {hours} · {post}"
+      },
+      "email": {
+        "subject": "בקשת החלפה ב{org}",
+        "body": "התקבלה בקשה להחליף את המשמרת שלכם {day} {hours} · {post}. אישור או דחייה, ומספר הטלפון של הצד השני אם הוזן, במסך ההחלפות באתר."
+      }
+    },
+    "swap.declined": {
+      "push": {
+        "title": "{org}: ההחלפה לא אושרה",
+        "body": "ההחלפה של המשמרת {day} {hours} לא אושרה. המשמרת נשארת שלכם."
+      },
+      "email": {
+        "subject": "ההחלפה לא אושרה: {day} {hours}",
+        "body": "ההחלפה של המשמרת {day} {hours} · {post} ב{org} לא אושרה, והמשמרת נשארת שלכם. אפשר להציע החלפה אחרת או למסור את המשמרת במסך ההחלפות."
+      }
+    },
+    "swap.waitingForAdmin": {
+      "push": {
+        "title": "{org}: ההחלפה מחכה לאישור",
+        "body": "ההחלפה של המשמרת {day} {hours} מחכה לאישור המנהלים"
+      },
+      "email": {
+        "subject": "ההחלפה מחכה לאישור: {day} {hours}",
+        "body": "ההחלפה של המשמרת {day} {hours} · {post} ב{org} מחכה לאישור המנהלים. עד האישור המשמרת נשארת שלכם."
+      }
+    },
+    "swap.cancelled": {
+      "push": {
+        "title": "{org}: בקשת החלפה בוטלה",
+        "body": "הבקשה להחלפת המשמרת {day} {hours} כבר לא בתוקף"
+      },
+      "email": {
+        "subject": "בקשת החלפה בוטלה: {day} {hours}",
+        "body": "הבקשה להחלפת המשמרת {day} {hours} · {post} ב{org} כבר לא בתוקף: היא בוטלה, פג תוקפה, או שהמשמרת השתנתה. המשמרות המעודכנות באתר."
+      }
+    },
+    "shift.swapped": {
+      "push": {
+        "title": "{org}: החלפה הושלמה",
+        "body": "ההחלפה של המשמרת {day} {hours} הושלמה. המשמרות שלכם עודכנו."
+      },
+      "email": {
+        "subject": "החלפה הושלמה: {day} {hours}",
+        "body": "ההחלפה של המשמרת {day} {hours} · {post} ב{org} הושלמה. המשמרות המעודכנות שלכם באתר ובקישור ליומן."
+      }
+    },
+    "admin.swapPending": {
+      "push": {
+        "title": "{org}: החלפה מחכה לאישור",
+        "body": "{day} {hours} · {post}"
+      }
+    },
+    "admin.swapDone": {
+      "push": {
+        "title": "{org}: החלפה בוצעה",
+        "body": "{day} {hours} · {post}"
+      }
+    },
+    "turn.yours": {
+      "push": {
+        "title": "{org}: התור שלכם הגיע",
+        "body": "אפשר לבחור משמרות לתקופה {period} עד {day} {time}"
+      },
+      "email": {
+        "subject": "התור שלכם הגיע: {period}",
+        "body": "התור שלכם לבחירת משמרות לתקופה {period} ב{org} הגיע. אפשר לבחור באתר עד {day} בשעה {time}; אחר כך התור עובר הלאה."
+      }
+    }
+  },
+  "calendar": {
+    "name": "המשמרות שלי",
+    "title": "{org}: {shift} · {post}"
+  }
+}

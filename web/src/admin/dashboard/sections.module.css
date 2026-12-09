@@ -1,0 +1,59 @@
+/* The admin sections as rows on the dashboard, phone only: the name, one line on what it
+   holds, and an arrow — no icon tile. Rows are links the full width of the card. */
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li + li {
+  border-block-start: var(--sg-border-thin) solid var(--sg-line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-12);
+  min-block-size: var(--sg-size-touch);
+  padding-block: var(--sg-space-12);
+  color: var(--sg-text);
+  text-decoration: none;
+}
+
+.row:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: var(--sg-border-focus-offset);
+  border-radius: var(--sg-radius-menu-item);
+}
+
+.words {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+}
+
+.name {
+  font-size: var(--sg-font-body);
+  font-weight: 700;
+}
+
+.text {
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.chevron {
+  flex: none;
+  color: var(--sg-muted);
+}
+
+/* A desktop has the side menu for these. */
+@media (min-width: 900px) {
+  .sections {
+    display: none;
+  }
+}

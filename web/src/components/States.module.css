@@ -1,0 +1,166 @@
+/* Shared system states (design: S01-States). */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-12);
+}
+
+.skeletonCard,
+.skeletonRow {
+  border-radius: var(--sg-radius-card);
+  background: var(--sg-surface-2);
+}
+
+.skeletonCard {
+  block-size: var(--sg-size-skeleton-card);
+}
+
+.skeletonRow {
+  block-size: var(--sg-size-skeleton-row);
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sg-space-12);
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  padding: var(--sg-space-18);
+  background: var(--sg-surface);
+  text-align: center;
+}
+
+.errorIcon {
+  display: flex;
+  color: var(--sg-danger);
+}
+
+.stateTitle {
+  font-size: var(--sg-font-heading-3);
+}
+
+.stateText {
+  margin: 0;
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+  line-height: 1.5;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sg-space-10);
+  border: var(--sg-border-strong) dashed var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  padding: var(--sg-space-28) var(--sg-space-20);
+  text-align: center;
+}
+
+/* (superseding's circle): the empty state's icon stands alone in the primary colour, no tinted
+   circle behind it. */
+.emptyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sg-primary);
+}
+
+.update {
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-12);
+  border-radius: var(--sg-radius-banner);
+  padding: var(--sg-space-12) var(--sg-space-14);
+  background: var(--sg-text);
+  color: var(--sg-bg);
+}
+
+.updateText {
+  flex: 1;
+  font-size: var(--sg-font-small);
+  font-weight: 600;
+}
+
+.updateAction {
+  min-block-size: var(--sg-size-touch);
+  padding-inline: var(--sg-space-14);
+  border: 0;
+  border-radius: var(--sg-radius-menu-item);
+  background: var(--sg-bg);
+  color: var(--sg-text);
+  font-family: inherit;
+  font-size: var(--sg-font-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.updateAction:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-bg);
+  outline-offset: var(--sg-border-focus-offset);
+}
+
+.offline {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sg-space-10);
+  border-radius: var(--sg-radius-banner);
+  padding: var(--sg-space-12) var(--sg-space-14);
+  background: var(--sg-warn-soft);
+  color: var(--sg-text);
+  font-size: var(--sg-font-small);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.offline svg {
+  flex: none;
+  color: var(--sg-warn);
+}
+
+/* On a narrow phone the button drops below the text instead of squeezing it to a few words a line. */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sg-space-12);
+  border-radius: var(--sg-radius-card);
+  padding: var(--sg-space-14) var(--sg-space-16);
+  background: var(--sg-warn-soft);
+  color: var(--sg-text);
+}
+
+.noticeIcon {
+  display: flex;
+  color: var(--sg-warn);
+}
+
+/* The design keeps the notice's button whole; the text wraps instead. */
+.noticeAction {
+  flex: none;
+}
+
+.noticeBody {
+  flex: 1 1 var(--sg-size-flex-text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-2);
+  font-size: var(--sg-font-body);
+}
+
+.noticeText {
+  font-size: var(--sg-font-small);
+  line-height: 1.5;
+}
+
+.inlineError {
+  margin: 0;
+  border-radius: var(--sg-radius-control);
+  padding: var(--sg-space-10) var(--sg-space-12);
+  background: var(--sg-danger-soft);
+  color: var(--sg-text);
+  font-size: var(--sg-font-small);
+  line-height: 1.5;
+}

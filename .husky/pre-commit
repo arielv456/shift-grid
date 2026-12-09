@@ -1,0 +1,7 @@
+# Format + lint on staged files, gitleaks on the staged diff (AGENTS.md).
+npx lint-staged
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is not installed — install it (brew install gitleaks); commits are blocked without it." >&2
+  exit 1
+fi
+gitleaks git --staged --redact --no-banner

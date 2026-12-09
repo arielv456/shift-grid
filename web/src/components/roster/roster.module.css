@@ -1,0 +1,353 @@
+/* The roster sheet (proposal 2026-12-roster). Tokens only; logical properties. */
+.roster {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-16);
+}
+
+.table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--sg-surface);
+  border: var(--sg-border-thin) solid var(--sg-line);
+  border-radius: var(--sg-radius-card);
+  overflow: hidden;
+}
+
+.caption {
+  caption-side: top;
+  text-align: start;
+  padding-block-end: var(--sg-space-8);
+  font-size: var(--sg-font-heading-3);
+  font-weight: 700;
+}
+
+/* :where() keeps these defaults weaker than the header and cell classes below, so their padding and
+   colour edges apply (a phone showed day names touching the cell's edge). */
+:where(.table) th,
+:where(.table) td {
+  padding: 0;
+  border-block-end: var(--sg-border-thin) solid var(--sg-line);
+  border-inline-start: var(--sg-border-thin) solid var(--sg-line);
+  vertical-align: middle;
+}
+
+:where(.table) tr > :first-child {
+  border-inline-start: 0;
+}
+
+:where(.table) tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+/* The day label's column on a phone; the category's column on a desktop. */
+.down .corner,
+.down .dayHeader {
+  inline-size: 27%;
+}
+
+.across .corner,
+.across .partHeader {
+  inline-size: var(--sg-size-roster-label);
+}
+
+/* A time category: its colour, its icon and name, and the hours once for the whole column (colours). */
+.partHeader {
+  padding: var(--sg-space-8) var(--sg-space-6);
+  background: var(--part-soft);
+  color: var(--part);
+  font-weight: 600;
+  font-size: var(--sg-font-secondary);
+}
+
+.down .partHeader {
+  text-align: center;
+  border-block-start: var(--sg-border-indicator) solid var(--part);
+}
+
+.across .partHeader {
+  text-align: start;
+  padding-inline: var(--sg-space-12);
+  border-inline-start: var(--sg-border-indicator) solid var(--part);
+}
+
+.day {
+  --part: var(--sg-day-part);
+  --part-soft: var(--sg-day-part-soft);
+}
+
+.evening {
+  --part: var(--sg-evening-part);
+  --part-soft: var(--sg-evening-part-soft);
+}
+
+.night {
+  --part: var(--sg-night-part);
+  --part-soft: var(--sg-night-part-soft);
+}
+
+.partName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sg-space-4);
+}
+
+.hours {
+  display: block;
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-font-display-hours);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The short hours on a phone (.down), the full range on a desktop (.across); the long one stays readable
+   to screen readers on a phone. */
+.down .hoursLong {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.across .hoursShort {
+  display: none;
+}
+
+.hoursShort {
+  white-space: nowrap;
+}
+
+/* A day: its date large, its name, and a calendar tag every shift of the day carries. */
+.dayHeader {
+  padding: var(--sg-space-6) var(--sg-space-10);
+  text-align: start;
+  font-size: var(--sg-font-secondary);
+  font-weight: 600;
+  color: var(--sg-muted);
+}
+
+/* Top-aligned, so a day with a Shabbat/holiday tag (one line more) keeps its date in line with the rest. */
+.across .dayHeader {
+  text-align: center;
+  vertical-align: top;
+  padding-inline: var(--sg-space-4);
+}
+
+.date {
+  display: block;
+  font-family: var(--sg-font-display);
+  font-size: var(--sg-font-figure);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sg-text);
+}
+
+.dayName {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.holy {
+  background: var(--sg-holy-soft);
+  color: var(--sg-holy);
+}
+
+.dayTag {
+  display: block;
+  font-size: var(--sg-font-nav);
+  font-weight: 700;
+}
+
+.td {
+  block-size: var(--sg-size-roster-cell);
+}
+
+/* A weekday outside the period (or hidden by the filter) on a desktop: keeps the week's columns in line. */
+.pad {
+  background: var(--sg-surface-2);
+}
+
+/* A cell: one button, at least a touch target, the text wrapping inside it (text at 200%). */
+.cell {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  min-block-size: var(--sg-size-roster-cell);
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sg-space-2);
+  padding: var(--sg-space-8) var(--sg-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--sg-text);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cell:focus-visible {
+  outline: var(--sg-border-focus) solid var(--sg-primary);
+  outline-offset: calc(-1 * var(--sg-border-focus));
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--sg-space-3);
+  font-size: var(--sg-font-secondary);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sub {
+  font-size: var(--sg-font-nav);
+  color: var(--sg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tag {
+  font-size: var(--sg-font-nav);
+  font-weight: 600;
+  color: var(--sg-holy);
+}
+
+/* Free: a dashed slot to write a name into. */
+.free::before {
+  content: '';
+  position: absolute;
+  inset: var(--sg-space-6);
+  z-index: -1;
+  border: var(--sg-border-strong) dashed var(--sg-primary);
+  border-radius: var(--sg-radius-cell);
+}
+
+.free .status {
+  color: var(--sg-primary);
+}
+
+/* A cell that is not a button (the admin overview's full shift). */
+.filled {
+  cursor: default;
+}
+
+/* Full or blocked: steps back. */
+.off .status {
+  font-weight: 500;
+  color: var(--sg-muted);
+}
+
+/* Your shift: the highlighter stroke behind the words, on a tinted cell. */
+.mine {
+  background: var(--sg-mark-soft);
+}
+
+.markWords {
+  padding: var(--sg-space-2) var(--sg-space-5);
+  border-radius: var(--sg-space-3);
+  background: var(--sg-mark);
+  color: var(--sg-on-mark);
+  font-size: var(--sg-font-secondary);
+  font-weight: 700;
+  line-height: 1.6;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Preferences: "can" plain, "prefer" on soft green, "cannot" on red hatching. */
+.can .status {
+  font-weight: 500;
+  color: var(--sg-muted);
+}
+
+.prefer {
+  background: var(--sg-ok-soft);
+}
+
+.prefer .status {
+  color: var(--sg-ok);
+}
+
+.cannot,
+.legendCannot {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--sg-danger-soft) 0 var(--sg-space-6),
+    var(--sg-surface) var(--sg-space-6) var(--sg-space-12)
+  );
+}
+
+.cannot .status {
+  color: var(--sg-danger);
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 0 0 var(--sg-space-8);
+  font-size: var(--sg-font-secondary);
+  color: var(--sg-muted);
+}
+
+.legend {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sg-space-8) var(--sg-space-16);
+  font-size: var(--sg-font-nav);
+  color: var(--sg-muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sg-space-6);
+}
+
+.legendFree,
+.legendMine,
+.legendPrefer,
+.legendCannot {
+  display: block;
+  inline-size: var(--sg-size-icon-medium);
+  block-size: var(--sg-space-12);
+  border-radius: var(--sg-space-3);
+}
+
+.legendFree {
+  border: var(--sg-border-strong) dashed var(--sg-primary);
+}
+
+.legendMine {
+  background: var(--sg-mark);
+}
+
+.legendPrefer {
+  background: var(--sg-ok-soft);
+  border: var(--sg-border-thin) solid var(--sg-ok);
+}
+
+.legendCannot {
+  border: var(--sg-border-thin) solid var(--sg-danger);
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

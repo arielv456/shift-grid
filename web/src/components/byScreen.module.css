@@ -1,0 +1,14 @@
+/* ByScreen: the desktop layout starts at LAYOUT.desktopMin (tokens.ts). */
+.desktopOnly {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .desktopOnly {
+    display: contents;
+  }
+
+  .mobileOnly {
+    display: none;
+  }
+}
